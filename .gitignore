@@ -1,0 +1,49 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.*
+
+# Expo
+.expo/
+.expo-shared/
+dist/
+web-build/
+
+# Builds and native generated output
+*.apk
+*.aab
+*.ipa
+*.keystore
+*.jks
+*.p8
+*.mobileprovision
+*.orig.*
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials/
+
+# Debug / logs
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Tests / coverage
+coverage/
+.nyc_output/
+
+# TypeScript
+*.tsbuildinfo
