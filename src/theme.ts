@@ -1,0 +1,1 @@
+export const colors = { bg: '#09080D', surface: '#15131B', raised: '#1D1A25', line: '#2A2633', purple: '#B46BFF', pink: '#FF4C78', white: '#F7F3FC', muted: '#96909F', green: '#73E0B1', yellow: '#FFC86B' };

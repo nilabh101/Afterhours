@@ -1,10 +1,10 @@
 # AFTERHOURS
 
-**The internet gets better after hours.**
+**The night is yours.**
 
 AFTERHOURS is a social entertainment platform for people aged **16–25**, combining casual games, shared challenges, creator-led entertainment, public avatars and friend activity in one mobile experience.
 
-> Current status: foundation / early development. Features described in the roadmap are planned unless explicitly marked as implemented.
+> Current status: early development. Five local solo games and the Expo application shell are implemented. Social and backend features are gated and not launch-ready. See [BUILD_STATUS.md](BUILD_STATUS.md).
 
 ## Product principles
 
@@ -62,23 +62,19 @@ assets/                 Fonts, icons, illustrations and sounds
 
 ## Local development
 
-Prerequisites: Node.js LTS, Git, Android Studio (Android SDK + emulator), and a code editor. Windows can build and test Android locally; iOS builds are performed with EAS cloud build.
-
-The first local bootstrap will use:
+Prerequisites: Node.js 22 LTS, Git and npm. Android Studio is optional for local Android emulator builds. iOS cloud builds use EAS.
 
 ```powershell
 git clone https://github.com/nilabh101/Afterhours.git
 Set-Location Afterhours
-npx create-expo-app@latest . --template tabs
+npm install
+Copy-Item .env.example .env.local
+npm run dev
 ```
 
-If the Expo generator reports that the directory is not empty because of this repository's README and docs, do not delete them. Generate the app in a temporary sibling directory and copy the generated app files into this repository, preserving the existing docs and Git history.
+Solo games work without a backend. For real email authentication, fill in the development Supabase URL and publishable key in `.env.local`, configure email confirmation/redirect URLs in Supabase, and restart Expo. Do not add a service-role key to the app.
 
-Then install project-specific dependencies as needed and run:
-
-```powershell
-npx expo start
-```
+Useful checks: `npm run typecheck`, `npm test`, `npm run lint`, `npm run build`. See [deployment instructions](docs/DEPLOYMENT.md).
 
 ## Security baseline
 
@@ -92,4 +88,4 @@ See [Security](docs/SECURITY.md), [Product specification](docs/PRODUCT.md) and [
 
 ## Development status
 
-The repository currently contains the product foundation and planning documents. The runnable mobile application, backend schema, authentication, games and moderation system will be implemented and tested incrementally. Do not interpret the roadmap as a claim that those features already exist.
+The repository includes the Expo mobile shell, five offline-capable solo games, email auth wiring, an initial RLS migration, unit tests and CI. The platform does not yet include age assurance, validated scores, social feeds, operational moderation, multiplayer or administration. Do not interpret the roadmap as a claim that those features already exist.

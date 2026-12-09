@@ -44,3 +44,9 @@
 - [ ] Account deletion and privacy disclosures ready
 - [ ] Dependency and static analysis checks passing
 - [ ] Production monitoring and incident response owner assigned
+
+## Current implementation notes (2026-12-09)
+
+The first migration (`supabase/migrations/202612090001_core_social.sql`) enables RLS for its core tables and keeps age-assurance status pending by default. Client inserts cannot set a verified status. The migration is a starting point, not a completed security review: it has not yet been applied to a Supabase instance or exercised with two-user negative tests. Do not provision production credentials or launch user-generated content until those tests, trusted age-assurance callbacks, moderation operations, rate limits, upload validation and deletion workflows are available.
+
+The app only accepts the Supabase project URL and publishable/anon key in public Expo configuration. No service-role key is used by the client. Local solo game scores are not submitted as official results.
